@@ -1,36 +1,27 @@
 class Solution {
 public:
 
-    vector<vector<int>>ans;
-
-    void solve(int idx,int n,int k,vector<int>temp,vector<bool>&vis){
-        if(idx == k){
+    void solve(int idx,int n,int k,vector<vector<int>>&ans,vector<int>temp){
+        if(temp.size()==k){
             ans.push_back(temp);
             return;
         }
-        for(int i=1;i<=n;i++){
-            if(!vis[i]){
-                if(temp.size()==0){
-                    temp.push_back(i);
-                    vis[i] = true;
-                    solve(idx+1,n,k,temp,vis);
-                    vis[i] = false;
-                    temp.pop_back();
-                }
-                else if(temp.size()>0&&temp[temp.size()-1]<i){
-                vis[i] = true;
+        for(int i=idx;i<=n;i++){
                 temp.push_back(i);
-                solve(idx+1,n,k,temp,vis);
+                idx++;
+                solve(idx,n,k,ans,temp);
                 temp.pop_back();
-                vis[i] = false;
-                }
-            }
         }
     }
 
     vector<vector<int>> combine(int n, int k) {
-        vector<bool>vis(n+1,false);
-        solve(0,n,k,{},vis);
+        vector<vector<int>>ans;
+        int idx = 1;
+        solve(idx,n,k,ans,{});
         return ans;
     }
 };
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
