@@ -4,11 +4,13 @@ public:
         int n = nums.size();
         if (n == 2)
             return min(nums[0], nums[1]);
-        vector<int> dp(n+2, 0);
-        for (int i = n-1; i >= 0; i--) {
-            dp[i] = nums[i]+min(dp[i+2],dp[i+1]);
+        int a = nums[0], b = nums[1], temp;
+        for (int i = 2; i < n; i++) {
+            temp = nums[i] + min(a, b);
+            a = b;
+            b = temp;
         }
-        return min(dp[0],dp[1]);
+        return min(a,b);
     }
 };
 
