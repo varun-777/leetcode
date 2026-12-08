@@ -1,0 +1,1 @@
+prefix sum, because every index depends on summation of previous elements and their next elements for their average
