@@ -1,22 +1,22 @@
 class Solution {
 public:
     int numDecodings(string s) {
-        int n=s.length();
-        vector<int> dp(n+1,0);
-        dp[n]=1;
-        for(int i=n-1;i>=0;i--){
-            if(s[i]=='0'){
-                continue;
-            }
-            dp[i]=dp[i+1];
-            if(i+1<n){
-                int num=(s[i]-'0')*10 + (s[i+1]-'0');
-                if(num>=10 && num<=26){
-                    dp[i]+=dp[i+2];
+        int n = s.length();
+        int curr = 0, next = 1, next2 = 0;
+        for (int i = n - 1; i >= 0; i--) {
+            curr = 0;
+            if (s[i] != '0' ) {
+                curr = next;
+                if (i + 1 < n) {
+                    int k = stoi(s.substr(i, 2));
+                    if (k >= 10 && k <= 26)
+                        curr = curr + next2;
                 }
             }
+            next2 = next;
+            next = curr;
         }
-        return dp[0];
+        return curr;
     }
 };
 
