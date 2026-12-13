@@ -1,22 +1,19 @@
 class Solution {
 public:
+
+    int solve(int idx,string s,vector<int>&dp){
+        if(idx == s.size()) return 1;
+        if(s[idx]=='0') return 0;
+        if(dp[idx]!=-1) return dp[idx];
+        dp[idx] = solve(idx+1,s,dp);
+        if(idx+1<s.size()&&stoi(s.substr(idx,2))>=10&&stoi(s.substr(idx,2))<=26) dp[idx]+= solve(idx+2,s,dp);
+        return dp[idx];
+    }
+
     int numDecodings(string s) {
-        int n = s.length();
-        int curr = 0, next = 1, next2 = 0;
-        for (int i = n - 1; i >= 0; i--) {
-            curr = 0;
-            if (s[i] != '0' ) {
-                curr = next;
-                if (i + 1 < n) {
-                    int k = stoi(s.substr(i, 2));
-                    if (k >= 10 && k <= 26)
-                        curr = curr + next2;
-                }
-            }
-            next2 = next;
-            next = curr;
-        }
-        return curr;
+        int n = s.size();
+        vector<int>dp(n,-1);
+        return solve(0,s,dp);
     }
 };
 
