@@ -1,8 +1,8 @@
 SELECT 
     e.name AS Employee 
-FROM Employee e where e.salary > (select m.salary from Employee m where e.managerId = m.id);
--- JOIN Employee m 
---   ON m.managerId = e.id where e.salary>m.salary;
+FROM Employee e 
+JOIN Employee m 
+  WHERE e.managerId = m.id AND e.salary>m.salary;
 
 
 -- Synced seamlessly with LeetHub Pro
