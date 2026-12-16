@@ -18,6 +18,7 @@ int main() {
             if(3*d[i]<a[i]){
                 cout<<-1<<endl;
                 flag = 1;
+                continue;
             }
             if(a[i]>d[i]){
                 long long need = (a[i]-d[i]+1)/2;
